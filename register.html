@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التسجيل - MedExFind</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/auth-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* إخفاء scrollbar مع الحفاظ على إمكانية التمرير */
+        body {
+            overflow-y: scroll;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+        }
+        
+        body::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+        
+        /* إخفاء scrollbar من auth-main */
+        .auth-main {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        
+        .auth-main::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* إخفاء scrollbar من mobile menu */
+        .mobile-menu {
+            scrollbar-width: none !important;
+            -ms-overflow-style: none !important;
+        }
+        
+        .mobile-menu::-webkit-scrollbar {
+            display: none !important;
+        }
+        
+        .mobile-menu-list {
+            scrollbar-width: none !important;
+            -ms-overflow-style: none !important;
+        }
+        
+        .mobile-menu-list::-webkit-scrollbar {
+            display: none !important;
+        }
+        
+        /* تحسين التمرير */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body></body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <p>ابحث عن دوائك في جميع صيدليات بني سويف - خدمة مجانية لربط المرضى بالصيدليات</p>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <a href="index.html" class="logo">
+                <h1>MedExFind</h1>
+            </a>
+
+            <div class="header-actions">
+                <button class="icon-btn search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="icon-btn account-btn" onclick="window.location.href='login.html'">
+                    <i class="fas fa-user"></i>
+                </button>
+                <button class="icon-btn cart-btn" onclick="window.location.href='cart.html'">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <nav class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <h2>القائمة</h2>
+            <button class="close-menu" id="closeMenu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="mobile-menu-list">
+            <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+            <li><a href="medicines.html"><i class="fas fa-pills"></i> الأدوية</a></li>
+            <li><a href="pharmacies.html"><i class="fas fa-clinic-medical"></i> الصيدليات</a></li>
+            <li><a href="services.html"><i class="fas fa-concierge-bell"></i> خدماتنا</a></li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> من نحن</a></li>
+            <li><a href="Contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+            <li><a href="cart.html"><i class="fas fa-shopping-cart"></i> سلة التسوق</a></li>
+            <li><a href="login.html"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a></li>
+            <li><a href="register.html"><i class="fas fa-user-plus"></i> إنشاء حساب</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="auth-main">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header-content">
+                    <h2>إنشاء حساب جديد</h2>
+                    <p>انضم إلى MedExFind واستمتع بخدماتنا</p>
+                </div>
+
+                <!-- User Type Selection -->
+                <div class="user-type-selector">
+                    <button class="type-btn active" data-type="patient">
+                        <i class="fas fa-user"></i>
+                        <span>مريض</span>
+                    </button>
+                    <button class="type-btn" data-type="pharmacy">
+                        <i class="fas fa-clinic-medical"></i>
+                        <span>صيدلية</span>
+                    </button>
+                </div>
+
+                <!-- Patient Registration Form -->
+                <form id="patientForm" class="auth-form active">
+                    <div class="form-group">
+                        <label for="patient-name">
+                            <i class="fas fa-user"></i>
+                            الاسم الكامل
+                        </label>
+                        <input type="text" id="patient-name" name="fullName" placeholder="أدخل اسمك الكامل" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="patient-contact">
+                            <i class="fas fa-envelope"></i>
+                            رقم الموبايل أو الإيميل
+                        </label>
+                        <input type="text" id="patient-contact" name="contact" placeholder="01xxxxxxxxx أو email@example.com" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patient-password">
+                                <i class="fas fa-lock"></i>
+                                كلمة المرور
+                            </label>
+                            <div class="password-input">
+                                <input type="password" id="patient-password" name="password" placeholder="أدخل كلمة المرور" required>
+                                <button type="button" class="toggle-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="patient-confirm-password">
+                                <i class="fas fa-lock"></i>
+                                تأكيد كلمة المرور
+                            </label>
+                            <div class="password-input">
+                                <input type="password" id="patient-confirm-password" name="confirmPassword" placeholder="أعد إدخال كلمة المرور" required>
+                                <button type="button" class="toggle-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patient-city">
+                                <i class="fas fa-city"></i>
+                                المدينة
+                            </label>
+                            <select id="patient-city" name="city" required>
+                                <option value="">اختر المدينة</option>
+                                <option value="بني سويف">بني سويف</option>
+                                <option value="ببا">ببا</option>
+                                <option value="الفشن">الفشن</option>
+                                <option value="إهناسيا">إهناسيا</option>
+                                <option value="الواسطى">الواسطى</option>
+                                <option value="ناصر">ناصر</option>
+                                <option value="سمسطا">سمسطا</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="patient-center">
+                                <i class="fas fa-map-marker-alt"></i>
+                                المركز
+                            </label>
+                            <input type="text" id="patient-center" name="center" placeholder="أدخل المركز">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="patient-birthdate">
+                            <i class="fas fa-calendar"></i>
+                            تاريخ الميلاد (اختياري)
+                        </label>
+                        <input type="date" id="patient-birthdate" name="birthdate">
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="terms" required>
+                            <span>أوافق على <a href="#">الشروط والأحكام</a></span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-user-plus"></i>
+                        إنشاء حساب
+                    </button>
+                </form>
+
+                <!-- Pharmacy Registration Form -->
+                <form id="pharmacyForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="pharmacy-name">
+                            <i class="fas fa-clinic-medical"></i>
+                            الاسم الكامل للصيدلية
+                        </label>
+                        <input type="text" id="pharmacy-name" name="pharmacyName" placeholder="أدخل اسم الصيدلية" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pharmacy-username">
+                            <i class="fas fa-user"></i>
+                            اسم المستخدم أو الإيميل
+                        </label>
+                        <input type="text" id="pharmacy-username" name="username" placeholder="username أو email@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pharmacy-phone">
+                            <i class="fas fa-phone"></i>
+                            رقم الموبايل
+                        </label>
+                        <input type="tel" id="pharmacy-phone" name="phone" placeholder="01xxxxxxxxx" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pharmacy-password">
+                                <i class="fas fa-lock"></i>
+                                كلمة المرور
+                            </label>
+                            <div class="password-input">
+                                <input type="password" id="pharmacy-password" name="password" placeholder="أدخل كلمة المرور" required>
+                                <button type="button" class="toggle-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pharmacy-confirm-password">
+                                <i class="fas fa-lock"></i>
+                                تأكيد كلمة المرور
+                            </label>
+                            <div class="password-input">
+                                <input type="password" id="pharmacy-confirm-password" name="confirmPassword" placeholder="أعد إدخال كلمة المرور" required>
+                                <button type="button" class="toggle-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-map-marker-alt"></i>
+                            العنوان
+                        </label>
+                        <div class="address-group">
+                            <select name="city" required>
+                                <option value="">المدينة</option>
+                                <option value="بني سويف">بني سويف</option>
+                                <option value="ببا">ببا</option>
+                                <option value="الفشن">الفشن</option>
+                                <option value="إهناسيا">إهناسيا</option>
+                                <option value="الواسطى">الواسطى</option>
+                                <option value="ناصر">ناصر</option>
+                                <option value="سمسطا">سمسطا</option>
+                            </select>
+                            <input type="text" name="center" placeholder="المركز" required>
+                            <input type="text" name="street" placeholder="الشارع" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pharmacy-location">
+                            <i class="fas fa-map-marked-alt"></i>
+                            الموقع الجغرافي (اختياري)
+                        </label>
+                        <input type="text" id="pharmacy-location" name="location" placeholder="رابط Google Maps">
+                        <small>يمكنك إضافة رابط موقعك على خرائط جوجل</small>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pharmacy-open-time">
+                                <i class="fas fa-clock"></i>
+                                وقت العمل من
+                            </label>
+                            <input type="time" id="pharmacy-open-time" name="openTime" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pharmacy-close-time">
+                                <i class="fas fa-clock"></i>
+                                إلى
+                            </label>
+                            <input type="time" id="pharmacy-close-time" name="closeTime" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pharmacy-logo">
+                            <i class="fas fa-image"></i>
+                            شعار الصيدلية (اختياري)
+                        </label>
+                        <div class="file-input">
+                            <input type="file" id="pharmacy-logo" name="logo" accept="image/*">
+                            <label for="pharmacy-logo" class="file-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>اختر صورة أو اسحبها هنا</span>
+                            </label>
+                            <div class="file-preview" id="logoPreview"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="terms" required>
+                            <span>أوافق على <a href="#">الشروط والأحكام</a></span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-clinic-medical"></i>
+                        تسجيل الصيدلية
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>لديك حساب بالفعل؟ <a href="login.html">تسجيل الدخول</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h2 class="footer-logo">MedExFind</h2>
+                    <p class="footer-description">MedExFind هي منصة مجانية تربط المرضى بالصيدليات في بني سويف. نساعدك في البحث عن الأدوية المتوفرة بأفضل الأسعار مع إمكانية التواصل المباشر مع الصيدليات. خدمة تذكير بمواعيد الأدوية ومتابعة الأمراض المزمنة.</p>
+                    <a href="tel:+201122881051" class="footer-phone">
+                        <i class="fas fa-phone"></i>
+                        01122881051
+                    </a>
+                </div>
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                        <li><a href="medicines.html"><i class="fas fa-pills"></i> الأدوية</a></li>
+                        <li><a href="pharmacies.html"><i class="fas fa-clinic-medical"></i> الصيدليات</a></li>
+                        <li><a href="services.html"><i class="fas fa-concierge-bell"></i> خدماتنا</a></li>
+                        <li><a href="about.html"><i class="fas fa-info-circle"></i> من نحن</a></li>
+                        <li><a href="Contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>تابعنا</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-snapchat"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 MedExFind - جميع الحقوق محفوظة | خدمة مجانية لأهالي بني سويف</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/201122881051" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>
